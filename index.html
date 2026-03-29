@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Week in Turkey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --text: #1a1208;
+    --muted: #7a6a50;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --gold: #d4a017;
+    --border: #e0d5c0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Decorative top bar */
+  .top-bar {
+    background: var(--accent);
+    height: 4px;
+    width: 100%;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .header-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .arrow-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+  }
+
+  .arrow-line span {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+    max-width: 300px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .divider-icon {
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  /* Images section */
+  .images-section {
+    padding: 20px 20px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .images-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .images-label::before, .images-label::after {
+    content: '→';
+    color: var(--gold);
+  }
+
+  .images-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .images-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .image-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .image-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px;
+    right: -8px; bottom: -8px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #e8dfc8 0%, #d4c8a8 50%, #c8b890 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.05) 20px,
+      rgba(255,255,255,0.05) 21px
+    );
+  }
+
+  .placeholder-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  .placeholder-text {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: #e8dfc8;
+  }
+
+  .img-wrapper {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .img-wrapper input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .img-wrapper:hover .img-placeholder {
+    filter: brightness(0.95);
+  }
+
+  .upload-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .img-wrapper:hover .upload-hint {
+    opacity: 1;
+  }
+
+  .image-info {
+    padding: 14px 16px 12px;
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+  }
+
+  .image-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 2px;
+    color: var(--text);
+  }
+
+  .image-sublabel {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .img-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-save, .btn-copy-img {
+    flex: 1;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .btn-save {
+    background: var(--accent);
+    color: white;
+    border: none;
+  }
+
+  .btn-save:hover {
+    background: #a93226;
+  }
+
+  .btn-copy-img {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-copy-img:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Blog text section */
+  .blog-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  .section-deco {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .section-deco-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-deco-arrows {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .blog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .blog-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .blog-meta {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .blog-meta::before {
+    content: '→';
+    color: var(--gold);
+  }
+
+  .btn-copy-text {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-weight: 500;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .btn-copy-text:hover {
+    background: var(--accent);
+  }
+
+  .btn-copy-text.copied {
+    background: #27ae60;
+  }
+
+  .blog-body p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #2a1f0d;
+  }
+
+  .blog-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 36px 0 14px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .blog-body h3::before {
+    content: '→';
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    margin: 32px 0;
+    background: rgba(212, 160, 23, 0.06);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px 20px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .footer-text {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<header>
+  <div class="header-deco">
+    <div class="arrow-line"><span>→</span><span>→</span><span>→</span></div>
+    <span>Travel Blog · August 2024</span>
+    <div class="arrow-line"><span>←</span><span>←</span><span>←</span></div>
+  </div>
+
+  <h1>A Week in <em>Turkey</em></h1>
+  <p class="subtitle">Istanbul &amp; Antalya · 8 – 16 August 2024</p>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+  </div>
+</header>
+
+<!-- Images -->
+<section class="images-section">
+  <div class="images-label">Photos from the trip</div>
+
+  <div class="images-grid">
+
+    <!-- Card 1 -->
+    <div class="image-card">
+      <img id="img1" src="https://sealandtrip.com/wp-content/uploads/2023/07/Mall-of-Istanbul-3.jpg" alt="Mall of Istanbul" class="card-img">
+      <div class="image-info">
+        <div class="image-label">Mall of Istanbul</div>
+        <div class="image-sublabel">The art of Istanbul - Mall of miracles</div>
+        <div class="img-btns">
+          <button class="btn-save" onclick="saveImg('img1')">↓ Save</button>
+          <button class="btn-copy-img" onclick="copyImg('img1')">⌘ Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="image-card">
+      <img id="img2" src="WhatsApp Image 2026-03-29 at 16.26.13.jpeg" alt="The Bosphorus Crossing" class="card-img">
+      <div class="image-info">
+        <div class="image-label">Resting in the sea</div>
+        <div class="image-sublabel">Cool trip in the sea</div>
+        <div class="img-btns">
+          <button class="btn-save" onclick="saveImg('img2')">↓ Save</button>
+          <button class="btn-copy-img" onclick="copyImg('img2')">⌘ Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="image-card">
+      <img id="img3" src="https://www.touralanya.com/TurResimleri/231026landoflegendstripsinbelek.jpeg" alt="Land of Legends" class="card-img">
+      <div class="image-info">
+        <div class="image-label">Land of Legends</div>
+        <div class="image-sublabel">Belek, Antalya · Aquapark</div>
+        <div class="img-btns">
+          <button class="btn-save" onclick="saveImg('img3')">↓ Save</button>
+          <button class="btn-copy-img" onclick="copyImg('img3')">⌘ Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="image-card">
+      <img id="img4" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReBcDAihZpJFF3VyQHPy7BwelGknsozLdrFQ&s" alt="Football in Turkey" class="card-img">
+      <div class="image-info">
+        <div class="image-label">Football in Turkey</div>
+        <div class="image-sublabel">Best game of the trip</div>
+        <div class="img-btns">
+          <button class="btn-save" onclick="saveImg('img4')">↓ Save</button>
+          <button class="btn-copy-img" onclick="copyImg('img4')">⌘ Copy</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Blog Text -->
+<section class="blog-section">
+
+  <div class="section-deco">
+    <div class="section-deco-line"></div>
+    <div class="section-deco-arrows">→ → ✦ ← ←</div>
+    <div class="section-deco-line"></div>
+  </div>
+
+  <div class="blog-header">
+    <div class="blog-title-group">
+      <h2>A Week in Turkey:<br>Istanbul &amp; Antalya</h2>
+      <div class="blog-meta">August 8 – 16, 2024 · Family Trip</div>
+    </div>
+    <button class="btn-copy-text" id="copyBtn" onclick="copyBlog()">⌘ Copy Text</button>
+  </div>
+
+  <div class="blog-body" id="blogText">
+
+    <p>From the 8th to the 16th of August 2024, my family and I had the chance to explore two of Turkey's most iconic cities — Istanbul and Antalya. It was a trip packed with new sights, unforgettable moments, and yes, a lot of hairy-chested men in tank tops.</p>
+
+    <h3>Arriving in Istanbul</h3>
+    <p>We flew in and the moment we landed, it was clear this place was nothing like Bishkek. The buildings were massive, the streets were buzzing, and the whole environment had this energy that just hits you differently. Istanbul is one of those cities that feels ancient and modern at the same time — old architecture standing right next to sleek modern malls, like two worlds sharing the same street.</p>
+    <p>We explored some of the malls during our stay, picking up clothes, souvenirs, and chocolates to bring back home. Nothing beats finding a good souvenir that actually looks cool instead of the usual tourist stuff.</p>
+
+    <h3>Crossing Between Two Continents</h3>
+    <p>One of the most immersive things we did in Istanbul was crossing between the European and Asian sides of the city by boat. Istanbul is literally the only city in the world that sits on two continents, and taking that boat ride made it feel real. The view of the city from the water was stunning — the kind of scenery that makes you just stand there and stare. The cool humid air, the vast blue water, the crowded skyline — it was a lot to take in at once.</p>
+
+    <div class="pull-quote">"Istanbul is the only city in the world that sits on two continents — and crossing it by boat makes that feel completely real."</div>
+
+    <h3>The People</h3>
+    <p>Okay, we have to talk about this. The people in Istanbul and Antalya were noticeably different from what we were used to back home. Turkish people are incredibly warm and welcoming, always ready to help or strike up a conversation. But the thing that really grabbed our attention — and honestly became the running joke of the trip — was the number of men confidently walking around in tank tops, chest hair on full display, completely unbothered. Back in Bishkek you would never see that. It was a culture shock, but honestly, respect for the confidence.</p>
+
+    <h3>Heading to Antalya — The Land of Legends</h3>
+    <p>From Istanbul we made our way to Belek, Antalya, and this is where the trip went from great to absolutely insane. We visited Land of Legends, one of the biggest theme and aquaparks in the entire region. The water slides, the pools, the rides — everything was on another level. It was easily the highlight of the whole trip. If you ever go to Turkey and skip Land of Legends, you genuinely missed out.</p>
+
+    <h3>The Football Pitch</h3>
+    <p>Another moment that stood out was getting to play football on an actual pitch during the trip. There is something about playing football in a different country that just hits different — new surroundings, fresh air, and that competitive energy that makes you forget you are even on vacation.</p>
+
+    <h3>Food</h3>
+    <p>Turkish food did not disappoint. Nothing was particularly mind-blowing in a way we could not stop thinking about, but everything was consistently tasty. The flavors were rich, the portions were generous, and eating out at restaurants felt like a proper experience rather than just grabbing food.</p>
+
+    <h3>Would We Go Back?</h3>
+    <p>Without a doubt, yes. Turkey has this way of making you feel like you barely scratched the surface no matter how long you stay. Between the boat rides, the aquapark, the football, the shopping, and the very memorable locals — it was a trip worth every moment. Istanbul and Antalya are two completely different vibes, and getting to experience both in one trip made it even better.</p>
+    <p>If you ever get the chance to visit Turkey, go. Just maybe prepare yourself for the tank tops.</p>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-deco">→ → ✦ ← ←</div>
+  <div class="footer-text">Istanbul &amp; Antalya · August 2024</div>
+</footer>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  function saveImg(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img.src || img.src === window.location.href) {
+      showToast('No image to save'); return;
+    }
+    const a = document.createElement('a');
+    a.href = img.src;
+    a.download = img.alt + '.jpg';
+    a.click();
+    showToast('Saving...');
+  }
+
+  async function copyImg(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img.src || img.src === window.location.href) {
+      showToast('No image to copy'); return;
+    }
+    try {
+      const res = await fetch(img.src);
+      const blob = await res.blob();
+      await navigator.clipboard.write([
+        new ClipboardItem({ [blob.type]: blob })
+      ]);
+      showToast('Image copied!');
+    } catch (e) {
+      // fallback: copy the src URL
+      navigator.clipboard.writeText(img.src);
+      showToast('URL copied!');
+    }
+  }
+
+  function copyBlog() {
+    const text = document.getElementById('blogText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Blog text copied!');
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '⌘ Copy Text';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+</script>
+</body>
+</html>
